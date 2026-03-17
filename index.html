@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discretc Aura | Trufas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>Discretc Aura</h2>
+
+            <nav>
+                <button onclick="mostrar('vendas')">Vendas</button>
+                <button onclick="mostrar('dashboard')">Dashboard</button>
+                <button onclick="mostrar('graficos')">Graficos</button>
+                <button onclick="abrirSabores()">Sabores</button>
+            </nav>
+        </aside>
+
+        <main>
+
+            <!-- VENDAS -->
+            <section id="vendas" class="secao ativa">
+
+                <h1>Nova Venda</h1>
+
+                <div class="form">
+                    <input type="text" id="cliente" placeholder="Cliente">
+                    <input type="date" id="data">
+                    <input type="number" id="quantidade" placeholder="Quantidade">
+
+                    <select id="status">
+                        <option value="Pago">Pago</option>
+                        <option value="Pendente">Pendente</option>
+                    </select>
+                </div>
+
+                <div class="totalBox">
+                    Total: R$ <span id="total">0.00</span>
+                </div>
+
+                <div class="form">
+                    <input type="number" id="desconto" placeholder="Desconto (R$)" min="0">
+                </div>
+
+                <div id="sabores" class="form"></div>
+
+                <button class="primary" onclick="registrar()">Registrar Venda</button>
+
+                <h2 style="margin-top: 25px;">Filtros</h2>
+
+                <div class="filtros form">
+                    <select id="filtroStatus" onchange="aplicarFiltros()">
+                        <option value="Todos">Todos</option>
+                        <option value="Pago">Pago</option>
+                        <option value="Pendente">Pendente</option>
+                    </select>
+
+                    <select id="filtroCliente" onchange="aplicarFiltros()">
+                        <option value="Todos">Todos Clientes</option>
+                    </select>
+                </div>
+
+                <div id="lista" class="lista"></div>
+
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="secao">
+
+                <h1>Dashboard Geral</h1>
+
+                <div class="cards">
+                    <div class="card">
+                        <span>Faturamento Total</span>
+                        <h2 id="fatTotal">R$ 0.00</h2>
+                    </div>
+
+                    <div class="card">
+                        <span>Total Recebido</span>
+                        <h2 id="totalPago">R$ 0.00</h2>
+                    </div>
+
+                    <div class="card">
+                        <span>Total Pendente</span>
+                        <h2 id="totalPendente">R$ 0.00</h2>
+                    </div>
+
+                    <div class="card">
+                        <span>Total de Trufas</span>
+                        <h2 id="totalTrufas">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <span>Total de Descontos</span>
+                        <h2 id="totalDescontos">R$ 0.00</h2>
+                    </div>
+                </div>
+
+                <div class="top card">
+                    <h3>Ranking de Sabores</h3>
+                    <ul id="ranking"></ul>
+                </div>
+
+                <div class="top card">
+                    <h3>Análise por Cliente</h3>
+                    <div id="analiseCliente"></div>
+                </div>
+
+            </section>
+
+            <!-- GRAFICOS -->
+            <section id="graficos" class="secao">
+
+                <h1>Gráficos</h1>
+
+                <div class="cards graficos-grid">
+
+                    <div class="card">
+                        <h3>Faturamento por Dia</h3>
+                        <canvas id="graficoFaturamento"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pagos vs Pendentes</h3>
+                        <canvas id="graficoStatus"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Sabores Mais Vendidos</h3>
+                        <canvas id="graficoSabores"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Trufas por Dia</h3>
+                        <canvas id="graficoTrufas"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Descontos por Dia</h3>
+                        <canvas id="graficoDescontos"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Cliente (sabores)</h3>
+
+                        <div class="form">
+                            <select id="clienteGrafico" onchange="graficoClienteUpdate()"></select>
+                        </div>
+
+                        <canvas id="graficoCliente"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <div id="modalSabores" class="modal">
+        <div class="modal-content">
+            <h2>Gerenciar Sabores</h2>
+
+            <div class="form">
+                <input type="text" id="novoSabor" placeholder="Novo sabor">
+                <button class="primary" onclick="adicionarSabor()">Adicionar</button>
+            </div>
+
+            <div id="listaSabores"></div>
+
+            <button class="primary" onclick="fecharSabores()">Fechar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
